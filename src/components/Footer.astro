@@ -1,0 +1,76 @@
+---
+// Footer: contact, the coalition link, the petition link, and the "no data
+// collected" notice — the campaign's headline, repeated in the corner.
+// Unfilled config placeholders render as plain, clearly-labelled text (not
+// <a> without an href), so the a11y checker never sees a dangling link.
+import {
+  CONTACT_EMAIL,
+  GROUP_NAME_FULL,
+  COALITION_LINK,
+  PETITION_LINK,
+  COUNCIL_DIRECTORY_URL,
+  isPlaceholder,
+} from "../config/site.ts";
+const coalitionTBD = isPlaceholder(COALITION_LINK);
+const contactTBD = isPlaceholder(CONTACT_EMAIL);
+---
+
+<footer role="contentinfo" class="mt-12 border-t" style="border-color: var(--c-border);">
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <h2 class="text-lg font-bold text-ink">
+      {GROUP_NAME_FULL}
+    </h2>
+
+    <ul class="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-base" role="list" aria-label="Footer links">
+      <li>
+        <a class="text-signal-text underline" href={PETITION_LINK} target="_blank" rel="noopener noreferrer">
+          Sign the petition ↗
+        </a>
+      </li>
+      {
+        coalitionTBD ? (
+          <li>
+            <span class="text-muted underline decoration-dotted">
+              Join the coalition [link in progress — coming soon]
+            </span>
+          </li>
+        ) : (
+          <li>
+            <a class="text-signal-text underline" href={COALITION_LINK} target="_blank" rel="noopener noreferrer">
+              Join the coalition ↗
+            </a>
+          </li>
+        )
+      }
+      <li>
+        <a class="text-signal-text underline" href={COUNCIL_DIRECTORY_URL} target="_blank" rel="noopener noreferrer">
+          City Council directory ↗
+        </a>
+      </li>
+      {
+        contactTBD ? (
+          <li>
+            <span class="text-muted underline decoration-dotted">
+              Contact us [in progress]
+            </span>
+          </li>
+        ) : (
+          <li>
+            <a class="text-signal-text underline" href={`mailto:${CONTACT_EMAIL}`}>
+              Contact us
+            </a>
+          </li>
+        )
+      }
+    </ul>
+
+    <p class="mt-6 text-sm text-muted">
+      This site collects <span class="font-semibold text-alert">no data about you</span> — no
+      analytics, no ads, no tracking cookies. Emailing the Council just opens your own mail app.
+    </p>
+
+    <p class="mt-2 text-sm text-muted">
+      A grassroots, neighbor-run campaign. Not affiliated with the City or County of San Mateo.
+    </p>
+  </div>
+</footer>

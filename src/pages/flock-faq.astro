@@ -1,0 +1,134 @@
+---
+// /flock-faq — what Flock Safety is, what ALPRs do, and the local record. Facts are
+// attributed and dated; we never assert a single fixed camera count.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SourceList from "../components/SourceList.astro";
+import { FACTS } from "../config/site.ts";
+
+const { cityReported, deflock } = FACTS;
+---
+
+<BaseLayout
+  title="Flock Safety &amp; ALPR FAQ · Safety Over Surveillance — San Mateo"
+  description="What is a Flock Safety camera? What does an ALPR do with your data? What has the San Mateo County Civil Grand Jury said? Attributed, dated answers a neighbor can share."
+  canonical="/flock-faq"
+>
+  <section aria-labelledby="title" class="mt-2">
+    <h1 id="title" class="text-4xl md:text-5xl">Flock Safety &amp; ALPR questions, answered</h1>
+    <p class="mt-3 text-xl text-muted">
+      Short, plain answers — and every number points to where it came from.
+    </p>
+  </section>
+
+  <dl class="mt-8 grid gap-5 sm:grid-cols-2">
+    <div class="rounded-2xl border-2 bg-card p-5" style="border-color: var(--c-border);">
+      <dt class="text-lg font-bold text-ink">What is a Flock camera?</dt>
+      <dd class="mt-2 text-base text-muted">
+        A Flock Safety camera is a fixed automated license plate reader (ALPR). It reads the
+        plates of passing cars and, increasingly, pairs them with facial-recognition and other
+        analytics. Flock's cameras are sold to cities as fixed, AI-assisted surveillance.
+      </dd>
+    </div>
+
+    <div class="rounded-2xl border-2 bg-card p-5" style="border-color: var(--c-border);">
+      <dt class="text-lg font-bold text-ink">What does an ALPR collect?</dt>
+      <dd class="mt-2 text-base text-muted">
+        Per San Mateo PD's own policy, ALPR captures the plate number, time, and a
+        location, and it keeps a record each time a plate is read — a movement trail.
+        The City says it does not store registrant (owner) data, but third-party
+        vendors hold the rest.
+      </dd>
+    </div>
+
+    <div class="rounded-2xl border-2 bg-card p-5" style="border-color: var(--c-border);">
+      <dt class="text-lg font-bold text-ink">How many are in San Mateo?</dt>
+      <dd class="mt-2 text-base text-muted">
+        <p class="text-base text-muted">
+          As reported to the San Mateo City Council, the City has
+          <span class="font-bold text-ink"> {cityReported.total} </span>
+          installed cameras, of which
+          <span class="font-bold text-ink"> {cityReported.fixedFlock} </span>
+          are fixed Flock Safety units, plus
+          <span class="font-bold text-ink"> {cityReported.videoManagers} </span>
+          video-management cameras and {cityReported.mobile}.
+        </p>
+        <p class="mt-3 text-base text-muted">
+          The independent DeFlock map shows ~{deflock.insideCityByAddress} readers inside
+          city limits as of {deflock.asOf}, with ~{deflock.withinRadius} within a
+          ~{deflock.withinRadiusKm} km radius. Numbers vary by source; that's why we
+          show both.
+        </p>
+      </dd>
+    </div>
+
+    <div class="rounded-2xl border-2 bg-card p-5" style="border-color: var(--c-border);">
+      <dt class="text-lg font-bold text-ink">
+        What did the San Mateo County Civil Grand Jury say?
+      </dt>
+      <dd class="mt-2 text-base text-muted">
+        In August 2026 the Grand Jury issued a report titled
+        <em>"Is Our Flock of ALPR Cameras Properly Tended?"</em>, examining roughly
+        17 county agencies and 580+ cameras. It calls for tighter oversight of
+        ALPR data retention and access; the City and County were required to
+        respond in November 2026.
+      </dd>
+    </div>
+
+    <div class="rounded-2xl border-2 bg-card p-5" style="border-color: var(--c-border);">
+      <dt class="text-lg font-bold text-ink">
+        Why does my license plate matter?
+      </dt>
+      <dd class="mt-2 text-base text-muted">
+        A plate is a durable, unique identifier. A trail of reads over time reveals
+        habits, patterns, and places you go — health care, worship, political
+        gatherings, a partner's house. Courts have repeatedly found a person has a
+        reasonable expectation of privacy in location data; the 4th Amendment
+        (and the California Constitution, §13) both protect it.
+      </dd>
+    </div>
+
+    <div class="rounded-2xl border-2 bg-card p-5" style="border-color: var(--c-border);">
+      <dt class="text-lg font-bold text-ink">
+        What's the difference between Flock and Axon?
+      </dt>
+      <dd class="mt-2 text-base text-muted">
+        Flock Safety sells fixed ALPR cameras — usually mounted in a dedicated
+        enclosure. Axon Enterprise sells <em>mobile</em> ALPR cameras often mounted
+        on patrol cars, plus body cameras and a cloud video platform. San Mateo
+        uses both.
+      </dd>
+    </div>
+
+    <div class="rounded-2xl border-2 bg-card p-5" style="border-color: var(--c-border);">
+      <dt class="text-lg font-bold text-ink">
+        Can I opt out?
+      </dt>
+      <dd class="mt-2 text-base text-muted">
+        Not yet. Opt-out only works at the policy level. That's why the fastest
+        path is <a class="text-signal-text underline" href="/take-action">to show up, join, and be heard</a>
+        — the Council decides.
+      </dd>
+    </div>
+
+    <div class="rounded-2xl border-2 bg-card p-5" style="border-color: var(--c-border);">
+      <dt class="text-lg font-bold text-ink">
+        Isn't this "scare-mongering"?
+      </dt>
+      <dd class="mt-2 text-base text-muted">
+        Every figure on this site is linked. The City's own page says what ALPRs
+        capture; the Civil Grand Jury's report is the county's own audit;
+        DeFlock's map is crowdsourced community data. We're not inventing numbers.
+      </dd>
+    </div>
+  </dl>
+
+  <section aria-labelledby="sources" class="mt-10">
+    <h2 id="sources" class="text-2xl">Where we get these facts</h2>
+    <p class="mt-1 text-base text-muted">
+      Attributed, dated, and public. Click any link to verify.
+    </p>
+    <div class="mt-4">
+      <SourceList />
+    </div>
+  </section>
+</BaseLayout>

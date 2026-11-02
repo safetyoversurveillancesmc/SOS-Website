@@ -1,0 +1,62 @@
+---
+// The two PRIMARY CTAs at the top of every page: Attend meetings + Join the
+// coalition. Plus the two supporting actions (petition + email the Council).
+// Everything is a one-click <a> — no forms, no data captured here.
+import { COALITION_LINK, PETITION_LINK, isPlaceholder } from "../config/site.ts";
+const coalitionTBD = isPlaceholder(COALITION_LINK);
+---
+
+<section
+  aria-label="Primary ways to take action"
+  class="mt-6 grid gap-4 sm:grid-cols-2"
+>
+  <a
+    href="/meetings"
+    class="flex flex-col gap-1 rounded-2xl border-2 p-5 transition-colors"
+    style="border-color: var(--c-primary); background: var(--c-card);"
+  >
+    <span class="text-xs font-bold uppercase tracking-[0.16em] text-signal-text">Primary · Step 1</span>
+    <span class="text-xl font-bold text-ink" style="font-family: var(--font-display)">
+      Show up at a meeting
+    </span>
+    <span class="text-base text-muted">
+      Attend City Council and say a 2-minute public comment. Free, in person.
+    </span>
+    <span class="mt-2 text-base font-semibold text-signal-text">See the next meeting →</span>
+  </a>
+
+  <a
+    {coalitionTBD ? {} : { href: COALITION_LINK }}
+    target={coalitionTBD ? undefined : "_blank"}
+    rel={coalitionTBD ? undefined : "noopener noreferrer"}
+    aria-disabled={coalitionTBD || undefined}
+    class="flex flex-col gap-1 rounded-2xl border-2 p-5"
+    style="border-color: var(--c-signal); background: var(--c-elevated);"
+  >
+    <span class="text-xs font-bold uppercase tracking-[0.16em] text-signal-text">Primary · Step 2</span>
+    <span class="text-xl font-bold text-ink" style="font-family: var(--font-display)">
+      Join the coalition {coalitionTBD ? "[in progress]" : ""}
+    </span>
+    <span class="text-base text-muted">
+      {coalitionTBD
+        ? "The coalition sign-up form is being set up. We'll link it here soon."
+        : "One click to the group's form. No data touches this site."}
+    </span>
+    {!coalitionTBD && <span class="mt-2 text-base font-semibold text-signal-text">Join now →</span>}
+  </a>
+</section>
+
+<section class="mt-4 flex flex-wrap items-center gap-4 text-base">
+  <a
+    href={PETITION_LINK}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="font-semibold text-signal-text underline"
+  >
+    Sign the petition ↗
+  </a>
+  <a href="/take-action#email" class="font-semibold text-signal-text underline">
+    Email the Council →
+  </a>
+  <a href="/resources" class="text-muted underline">See our sources →</a>
+</section>

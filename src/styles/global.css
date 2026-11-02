@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   Safety Over Surveillance — San Mateo. Design tokens.
+   "Authoritative & Civic" register (EFF/ACLU): credible, calm, one alert accent.
+   Semantic, NOT hard-coded to system values. Light/dark follow the visitor's
+   system preference via prefers-color-scheme. There is NO app-level theme toggle.
+   All contrasts in comments are computed per WCAG AA.
+   ========================================================================= */
+
+/* --- Runtime color vars: light defaults, overridden for dark by the OS. --- */
+:root {
+  /* Surfaces */
+  --c-surface: #f7f8fa; /* page */
+  --c-card: #ffffff;
+  --c-elevated: #eceff4;
+
+  /* Ink / text */
+  --c-ink: #111827; /* 17.7:1 on surface */
+  --c-muted: #5b6573; /* 5.9:1 on surface — passes AA body */
+  --c-on-primary: #ffffff; /* text on navy fill */
+
+  /* Brand + roles — one color = one thing */
+  --c-primary: #0f2c5c; /* navy = structure / brand (13.7:1 white-on-navy) */
+  --c-primary-fg: #ffffff;
+  --c-signal: #ffce6a; /* amber = signal / next-action (chips: dark ink, never white) */
+  --c-signal-ink: #3a2a05; /* dark ink on amber chips (~12:1) */
+  --c-signal-text: #b5720a; /* amber text: 3.9:1 → 18px/large OR bold only */
+  --c-alert: #b42318; /* red = alert/status (6.6:1 white-on-red light) */
+
+  /* Borders + focus */
+  --c-border: #d6dbe3;
+  --c-focus: #0f2c5c; /* focus ring == primary navy */
+
+  /* Fonts — a distinct display face, a >=17px body face, a mono for data */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    "URW Palladio L", Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
+
+/* Dark scheme — deep navy-slate. No toggle; follows the OS. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-surface: #0e131a;
+    --c-card: #161d27;
+    --c-elevated: #1d2733;
+    --c-ink: #eaeff6; /* 16.1:1 on surface */
+    --c-muted: #9aa7b8; /* 7.6:1 on surface */
+    --c-primary: #4f79c9; /* brighter navy for fills/links on dark, still high-contrast */
+    --c-primary-fg: #ffffff;
+    --c-signal: #ffce6a;
+    --c-signal-ink: #2a1d02;
+    --c-signal-text: #ffce6a; /* amber text pops on dark (>=3:1 large) */
+    --c-alert: #f87171; /* 6.7:1 on dark */
+    --c-border: #2a3444;
+    --c-focus: #ffce6a;
+  }
+}
+
+/* Expose the semantic tokens to Tailwind v4 utilities (bg-surface, text-ink, …).
+   `inline` so utilities reference the runtime vars and follow the dark override. */
+@theme inline {
+  --color-surface: var(--c-surface);
+  --color-card: var(--c-card);
+  --color-elevated: var(--c-elevated);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-on-primary: var(--c-on-primary);
+  --color-primary: var(--c-primary);
+  --color-primary-fg: var(--c-primary-fg);
+  --color-signal: var(--c-signal);
+  --color-signal-ink: var(--c-signal-ink);
+  --color-signal-text: var(--c-signal-text);
+  --color-alert: var(--c-alert);
+  --color-border: var(--c-border);
+  --color-focus: var(--c-focus);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+/* --- Base --- */
+:root {
+  color-scheme: light dark;
+}
+
+/* Let the page breathe and respect system font size (use rem throughout). */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--c-surface);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  /* 17px body minimum, per the spec. */
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  color: var(--c-ink);
+}
+
+/* --- Accessibility: visible focus ring everywhere. --- */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Skip link — hidden until focused, then reaches <main id="main">. */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  z-index: 100;
+  padding: 0.5rem 0.9rem;
+  background: var(--c-signal);
+  color: var(--c-signal-ink);
+  font-weight: 700;
+  border-radius: 6px;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Respect reduced motion — no animations/transitions when requested. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Respect high-contrast / forced-colors: strengthen borders & underlines. */
+@media (prefers-contrast: more) {
+  :root {
+    --c-border: currentColor;
+    --c-muted: var(--c-ink);
+  }
+  a {
+    text-decoration: underline;
+  }
+}
+@media (forced-colors: active) {
+  .sr-only,
+  .skip-link {
+    forced-color-adjust: none;
+  }
+}
+
+/* Visually hidden but screen-reader accessible. Nothing conveyed by color alone,
+   so we also expose content to AT. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

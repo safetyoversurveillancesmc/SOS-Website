@@ -1,0 +1,81 @@
+---
+// The one shared layout. Renders, on every page: meta/OG head, a skip link, the
+// sticky header, the two primary CTAs at the top, the page body, a global
+// "next meeting" callout in the always-visible aside, and the footer.
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PrimaryActions from "../components/PrimaryActions.astro";
+import NextMeetingCallout from "../components/NextMeetingCallout.astro";
+import { loadEvents } from "../lib/loadEvents.ts";
+import { nextMeeting } from "../lib/meetings.ts";
+import {
+  SITE_URL,
+  GROUP_NAME_FULL,
+  CONTACT_EMAIL,
+  COALITION_LINK,
+  PETITION_LINK,
+} from "../config/site.ts";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Optional canonical path, e.g. "/meetings". Defaults to the request URL. */
+  canonical?: string;
+}
+const { title, description, canonical } = Astro.props;
+const url = canonical ? `${SITE_URL}${canonical}` : Astro.url.origin;
+const og = `${SITE_URL}/og-cover.svg`;
+
+const events = await loadEvents();
+const nextEvent = nextMeeting(
+  events.map((e) => ({ id: e.id, title: e.title, datetime: e.datetime, location: e.location, url: e.link })),
+);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content={GROUP_NAME_FULL} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#0f2c5c" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e131a" media="(prefers-color-scheme: dark)" />
+
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+  </head>
+
+  <body class="min-h-screen">
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <Header />
+
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-6 lg:grid-cols-[1fr_20rem] lg:gap-10">
+      <main id="main" class="min-w-0 focus:outline-none">
+        <PrimaryActions />
+        <slot />
+      </main>
+
+      <aside aria-label="Always-visible action" class="flex flex-col gap-6 self-start lg:sticky lg:top-20">
+        <NextMeetingCallout meeting={nextEvent} />
+      </aside>
+    </div>
+
+    <Footer />
+  </body>
+</html>

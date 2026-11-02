@@ -1,0 +1,37 @@
+---
+// Header: logo + concise nav + ONE primary "Take Action" CTA.
+// On narrow screens the nav collapses to a single, always-visible, reachable
+// "Take Action" entry point. No hidden or disabled nav items.
+import Logo from "./Logo.astro";
+import { GROUP_NAME_FULL } from "../config/site.ts";
+
+const nav = [
+  { label: "Meetings", href: "/meetings" },
+  { label: "Flock FAQ", href: "/flock-faq" },
+  { label: "Resources", href: "/resources" },
+];
+---
+
+<header class="border-b" style="border-color: var(--c-border); position: sticky; top: 0; z-index: 40; background: var(--c-surface);">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+    <Logo />
+
+    <!-- Full nav on wide screens -->
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+      {
+        nav.map((n) => (
+          <a href={n.href} class="text-base font-semibold text-ink hover:text-signal-text">{n.label}</a>
+        ))
+      }
+    </nav>
+
+    <!-- One primary CTA, always visible & reachable (mobile + desktop) -->
+    <a
+      href="/take-action"
+      class="inline-flex items-center gap-2 rounded-lg bg-primary text-on-primary px-4 py-2 text-base font-semibold transition-colors hover:brightness-110"
+    >
+      Take Action
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</header>

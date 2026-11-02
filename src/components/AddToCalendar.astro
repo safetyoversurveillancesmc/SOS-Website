@@ -1,0 +1,38 @@
+---
+// "Add to calendar" — zero server. Two entry points for the three major calendar
+// apps: a universal .ics download (opens in Apple Calendar / Google / Outlook) and a
+// Google Calendar deep link. Both are pure functions of the event data.
+import { icalForEvent } from "../lib/calendar.ts";
+import type { CalendarEvent } from "../lib/calendar.ts";
+
+interface Props {
+  event: CalendarEvent;
+  /** Visible label override. */
+  label?: string;
+  compact?: boolean;
+}
+const { event, label = "Add to calendar", compact = false } = Astro.props;
+const { icsHref, googleHref } = icalForEvent(event);
+---
+
+<ul class={`flex flex-wrap gap-3 ${compact ? "items-center" : ""}`} role="list" aria-label={`Calendar options for ${event.summary}`}>
+  <li>
+    <a
+      href={icsHref}
+      class="inline-flex items-center gap-2 rounded-lg bg-primary text-on-primary px-4 py-2 text-sm font-semibold transition-colors hover:brightness-110"
+    >
+      <span aria-hidden="true">📅</span> {label} (.ics)
+    </a>
+  </li>
+  <li>
+    <a
+      href={googleHref}
+      class="inline-flex items-center gap-2 rounded-lg border-2 border-primary px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-elevated text-signal-text"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span aria-hidden="true">🔗</span> Google Calendar
+      <span class="text-signal-ink" aria-hidden="true">↗</span>
+    </a>
+  </li>
+</ul>

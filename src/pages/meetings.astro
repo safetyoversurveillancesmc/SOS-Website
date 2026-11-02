@@ -1,0 +1,57 @@
+---
+// /meetings — upcoming + past meetings, most-recent-first. Each event card
+// carries an "Add to calendar" affordance (client-side .ics + Google link —
+// no server, no data collected).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EventItem from "../components/EventItem.astro";
+import { loadEvents } from "../lib/loadEvents.ts";
+import { sortMeetings } from "../lib/meetings.ts";
+
+const events = sortMeetings(await loadEvents());
+const now = Date.now();
+const upcoming = events.filter((e) => new Date(e.datetime).getTime() > now);
+const past = events.filter((e) => new Date(e.datetime).getTime() <= now);
+---
+
+<BaseLayout
+  title="Meetings · Safety Over Surveillance — San Mateo"
+  description="Upcoming and past San Mateo City Council meetings you can attend and speak a 2-minute public comment. Add any meeting to your calendar in one click — no server, no data collected."
+  canonical="/meetings"
+>
+  <section aria-labelledby="m-title" class="mt-2">
+    <h1 id="m-title" class="text-4xl md:text-5xl">Meetings</h1>
+    <p class="mt-3 text-xl text-muted">
+      The fastest way to make a difference is to show up in person.
+      Each event below carries an "Add to calendar" link — a one-click
+      download that opens in whichever calendar you use, on your device.
+      Nothing here is stored or sent.
+    </p>
+  </section>
+
+  <section aria-labelledby="upcoming" class="mt-8">
+    <h2 id="upcoming" class="text-2xl">Upcoming</h2>
+    {
+      upcoming.length === 0 ? (
+        <p class="mt-4 rounded-xl border-2 border-dashed bg-card p-4 text-base text-muted">
+          No upcoming meetings are scheduled yet. <a class="text-signal-text underline" href="/take-action#email">
+            Join the coalition or email the Council</a> and we'll post the date the moment one is booked.
+        </p>
+      ) : (
+        <ul class="mt-4 grid gap-6" role="list" aria-label="Upcoming meeting details">
+          {upcoming.map((event) => <EventItem event={event} />)}
+        </ul>
+      )
+    }
+  </section>
+
+  {
+    past.length > 0 && (
+      <section aria-labelledby="past" class="mt-10">
+        <h2 id="past" class="text-2xl">Past meetings</h2>
+        <ul class="mt-4 grid gap-6" role="list" aria-label="Past meeting details">
+          {past.map((event) => <EventItem event={event} muted />)}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>

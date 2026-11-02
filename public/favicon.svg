@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Safety Over Surveillance — San Mateo">
+  <!-- Shield = oversight / protection; plate + amber slash = "stop plate tracking". -->
+  <path fill="#0F2C5C" d="M32 4 L57 13 V32 C57 46 45 56 32 60 C19 56 7 46 7 32 V13 Z"/>
+  <!-- License plate -->
+  <rect x="16" y="25" width="32" height="17" rx="3.5" fill="#F7F8FA"/>
+  <rect x="16" y="25" width="32" height="17" rx="3.5" fill="none" stroke="#FFCE6A" stroke-width="2"/>
+  <!-- Plate digits -->
+  <g fill="#0F2C5C" font-family="monospace" font-size="9" font-weight="700">
+    <text x="21" y="37">SOM</text>
+  </g>
+  <!-- Amber "stop" slash across the plate -->
+  <line x1="15" y1="45" x2="49" y2="22" stroke="#FFCE6A" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
