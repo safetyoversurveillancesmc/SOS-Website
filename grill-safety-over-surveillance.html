@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grilling Session</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --card-border: #30363d;
+      --card-hover: #1f242c;
+      --text-main: #f0f6fc;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-hover: #79b8ff;
+      --rec-bg: rgba(35, 134, 54, 0.15);
+      --rec-border: #238636;
+      --rec-text: #3fb950;
+      --tag-bg: #21262d;
+      --radio-active-bg: #1f354e;
+      --radio-active-border: #388bfd;
+      --danger: #f85149;
+      --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root.theme-auto {
+        --bg: #f6f8fa;
+        --card-bg: #ffffff;
+        --card-border: #d0d7de;
+        --card-hover: #f3f4f6;
+        --text-main: #1f2328;
+        --text-muted: #656d76;
+        --accent: #0969da;
+        --accent-hover: #0860ca;
+        --rec-bg: #dafbe1;
+        --rec-border: #1a7f37;
+        --rec-text: #1a7f37;
+        --tag-bg: #eaeef2;
+        --radio-active-bg: #ddf4ff;
+        --radio-active-border: #0969da;
+        --danger: #cf222e;
+      }
+    }
+
+    body.theme-light {
+      --bg: #f6f8fa;
+      --card-bg: #ffffff;
+      --card-border: #d0d7de;
+      --card-hover: #f3f4f6;
+      --text-main: #1f2328;
+      --text-muted: #656d76;
+      --accent: #0969da;
+      --accent-hover: #0860ca;
+      --rec-bg: #dafbe1;
+      --rec-border: #1a7f37;
+      --rec-text: #1a7f37;
+      --tag-bg: #eaeef2;
+      --radio-active-bg: #ddf4ff;
+      --radio-active-border: #0969da;
+      --danger: #cf222e;
+    }
+
+    body.theme-dark {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --card-border: #30363d;
+      --card-hover: #1f242c;
+      --text-main: #f0f6fc;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-hover: #79b8ff;
+      --rec-bg: rgba(35, 134, 54, 0.15);
+      --rec-border: #238636;
+      --rec-text: #3fb950;
+      --tag-bg: #21262d;
+      --radio-active-bg: #1f354e;
+      --radio-active-border: #388bfd;
+      --danger: #f85149;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-stack);
+      line-height: 1.5;
+      padding-bottom: 120px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    /* Top bar */
+    .top-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .theme-toggle, .btn-secondary, .btn-primary, .btn-outline {
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: 6px;
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+    }
+    .theme-toggle:hover, .btn-secondary:hover, .btn-outline:hover {
+      background: var(--card-hover);
+      border-color: var(--text-muted);
+    }
+    .btn-primary {
+      background: #238636;
+      border-color: #2ea043;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #2ea043;
+    }
+
+    /* Header */
+    header {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+    .overview {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    /* Overall Progress */
+    .progress-box {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--card-border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--rec-border);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Filter buttons */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Batch actions */
+    .batch-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+      position: relative;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .question-card.answered {
+      border-color: rgba(63, 185, 80, 0.4);
+    }
+    .question-card:focus-within {
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .q-title-group {
+      flex: 1;
+    }
+    .q-cat {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+    .q-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+    .q-status-badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .question-card.answered .q-status-badge {
+      background: var(--rec-bg);
+      color: var(--rec-text);
+      border: 1px solid var(--rec-border);
+    }
+
+    .q-context {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* Recommended answer box */
+    .rec-box {
+      background: var(--rec-bg);
+      border: 1px solid var(--rec-border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .rec-content {
+      flex: 1;
+    }
+    .rec-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--rec-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .rec-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+    .rec-reason {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .btn-accept-rec {
+      background: var(--rec-border);
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+    .btn-accept-rec:hover {
+      opacity: 0.9;
+    }
+
+    /* Options choices */
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.9rem;
+    }
+    .option-label:hover {
+      background: var(--card-hover);
+    }
+    .option-label.selected {
+      background: var(--radio-active-bg);
+      border-color: var(--radio-active-border);
+    }
+    .option-radio {
+      margin-top: 3px;
+      cursor: pointer;
+    }
+    .option-desc {
+      flex: 1;
+    }
+
+    /* Custom Input */
+    .custom-input-box {
+      margin-top: 8px;
+      padding-left: 28px;
+      display: none;
+    }
+    .custom-input-box.visible {
+      display: block;
+    }
+    .custom-input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .custom-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Notes / Caveats */
+    .notes-toggle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 6px;
+      user-select: none;
+    }
+    .notes-toggle:hover {
+      color: var(--accent);
+    }
+    .notes-container {
+      display: none;
+      margin-top: 6px;
+    }
+    .notes-container.open {
+      display: block;
+    }
+    .notes-textarea {
+      width: 100%;
+      min-height: 60px;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-family: inherit;
+      resize: vertical;
+      outline: none;
+    }
+    .notes-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    /* Sticky Footer Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card-bg);
+      border-top: 1px solid var(--card-border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+    }
+    .sticky-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .sticky-count {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .sticky-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 74px;
+      right: 24px;
+      background: #238636;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 101;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Modal for Markdown Preview */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-pre {
+      background: var(--bg);
+      padding: 16px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+    }
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body class="theme-dark">
+  <div class="container">
+    <div class="top-actions">
+      <button class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark">🌓 Theme</button>
+      <button class="btn-outline" id="btn-reset-all" title="Clear all answers and reset localStorage">↺ Reset All</button>
+    </div>
+
+    <header>
+      <div class="badge">Grilling Session • Interactive Form</div>
+      <h1 id="plan-title">Architectural Plan Grilling</h1>
+      <div class="overview" id="plan-overview">Loading plan details...</div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>Decisions Completed</span>
+          <span id="progress-pct">0% (0 / 0)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="batch-actions">
+      <div class="filter-bar" id="category-filters">
+        <button class="filter-btn active" data-category="ALL">All Categories</button>
+      </div>
+      <div>
+        <button class="btn-outline" id="btn-accept-all" style="font-size:0.8rem; padding: 4px 10px;">⚡ Accept All Recommendations</button>
+      </div>
+    </div>
+
+    <!-- Questions Container -->
+    <main id="questions-container"></main>
+  </div>
+
+  <!-- Sticky Bottom Bar -->
+  <aside class="sticky-bar">
+    <div class="sticky-info">
+      <span class="sticky-count" id="sticky-status">0 / 0 Answered</span>
+    </div>
+    <div class="sticky-actions">
+      <button class="btn-outline" id="btn-preview-md">👁 Preview Markdown</button>
+      <button class="btn-primary" id="btn-copy-md">📋 Copy Responses for Pi</button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">✓ Copied responses to clipboard! Paste into Pi.</div>
+
+  <!-- Markdown Preview Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Responses Preview</div>
+        <button class="btn-outline" id="modal-close" style="padding: 2px 8px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <pre class="modal-pre" id="modal-content"></pre>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" id="modal-btn-download">💾 Download .md</button>
+        <button class="btn-primary" id="modal-btn-copy">📋 Copy to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INJECTED DATA PLACEHOLDER -->
+  <script>
+    window.GRILL_DATA = /* __GRILL_DATA_START__ */ {
+  "title": "Safety Over Surveillance (San Mateo) v2 \u2014 Project Planning & Design Decisions",
+  "overview": "Planning and stress-testing the architecture, action tools, content strategy, and technical stack for the Safety Over Surveillance (San Mateo) v2 website.",
+  "questions": [
+    {
+      "id": "q1",
+      "category": "Mission & Calls to Action",
+      "question": "What should be the primary Call to Action (CTA) for site visitors?",
+      "context": "Advocacy websites succeed when they direct incoming traffic toward one clear, high-impact civic outcome rather than diluting visitor attention.",
+      "recommended": "Direct City Council email tool (one-click pre-filled email to San Mateo council members) + Petition",
+      "recommendationReason": "Direct constituent messages into council inboxes before contract renewals have the highest leverage in municipal ALPR fights, reinforced by public petition numbers.",
+      "options": [
+        {
+          "label": "Direct City Council email tool (one-click pre-filled email to San Mateo council members) + Petition",
+          "value": "council-email-and-petition"
+        },
+        {
+          "label": "Sign an embedded grassroots petition (e.g. Action Network / Change.org)",
+          "value": "petition-only"
+        },
+        {
+          "label": "Mobilize attendance for upcoming San Mateo City Council meetings",
+          "value": "council-attendance"
+        },
+        {
+          "label": "Join the coalition / volunteer organizer sign-up",
+          "value": "organizer-signup"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "category": "Mission & Calls to Action",
+      "question": "How should the petition and council contact tools be implemented technically?",
+      "context": "As an anti-surveillance campaign, the website's handling of user data should reflect strict privacy values and data minimization.",
+      "recommended": "Client-side pre-filled mailto: generator + optional link to external petition (Zero data collection)",
+      "recommendationReason": "Zero backend requirements, zero personal data collected or stored on our servers, and zero third-party tracking cookies. Maximizes trust and credibility.",
+      "options": [
+        {
+          "label": "Client-side pre-filled mailto: generator + optional link to external petition (Zero data collection)",
+          "value": "client-side-mailto"
+        },
+        {
+          "label": "Action Network embedded forms / widget (Standard advocacy platform for progressive campaigns)",
+          "value": "action-network"
+        },
+        {
+          "label": "Custom backend form (e.g. Supabase or Formspree) collecting signatures on-site",
+          "value": "custom-backend"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "category": "Site Scope & Architecture",
+      "question": "What page structure and navigation model should the v2 site use?",
+      "context": "We need to balance an immediate high-conversion landing experience with deep informational resources (grand jury report, local policies, FAQs).",
+      "recommended": "Hybrid: High-impact homepage with dedicated subpages (/take-action, /flock-faq, /resources)",
+      "recommendationReason": "Gives casual visitors an engaging single-page scroll with immediate action, while providing dedicated URLs for activists and journalists to cite specific findings and toolkits.",
+      "options": [
+        {
+          "label": "Hybrid: High-impact homepage with dedicated subpages (/take-action, /flock-faq, /resources)",
+          "value": "hybrid-multipage"
+        },
+        {
+          "label": "Single-page landing site with smooth-scrolling sections and modal action sheets",
+          "value": "single-page-only"
+        },
+        {
+          "label": "Comprehensive multi-page publication (Home, The Issue, City Council Tracker, Take Action, News & Media, About)",
+          "value": "full-multipage"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "category": "Content & Local Focus",
+      "question": "How prominent should San Mateo-specific data and local policy be compared to national surveillance arguments?",
+      "context": "SMPD operates 66 cameras (54 ALPR + 12 video management), retains data for 30 days, and was scrutinized by the San Mateo County Civil Grand Jury report (Aug 2026).",
+      "recommended": "Front-and-center local focus: San Mateo camera stats, local council votes, and Grand Jury report findings",
+      "recommendationReason": "Hyper-local accountability moves municipal council members and local voters far more effectively than abstract national civil-liberty essays.",
+      "options": [
+        {
+          "label": "Front-and-center local focus: San Mateo camera stats, local council votes, and Grand Jury report findings",
+          "value": "hyper-local-focus"
+        },
+        {
+          "label": "Balanced: General ALPR privacy risks (reproductive rights, ICE, misidentification) with local San Mateo case studies",
+          "value": "balanced-local-national"
+        },
+        {
+          "label": "Action-first: Minimal reading, maximum emphasis on quick sign-and-send civic action",
+          "value": "action-first-minimal"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "category": "Interactive Features",
+      "question": "Should the site feature an interactive camera map of San Mateo?",
+      "context": "Interactive maps allow residents to look up cameras near their homes, schools, and daily commute routes.",
+      "recommended": "Yes: Interactive Leaflet / OpenStreetMap map of confirmed San Mateo camera locations",
+      "recommendationReason": "Leaflet + OpenStreetMap is free, open-source, privacy-preserving (no Google Maps trackers), and visually demonstrates the density of surveillance in residential areas.",
+      "options": [
+        {
+          "label": "Yes: Interactive Leaflet / OpenStreetMap map of confirmed San Mateo camera locations",
+          "value": "interactive-leaflet-map"
+        },
+        {
+          "label": "Static map graphic / downloadable PDF map guide instead of interactive code",
+          "value": "static-graphic-map"
+        },
+        {
+          "label": "No map for initial launch (focus on core message and action tools first)",
+          "value": "no-map-mvp"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "category": "Interactive Features",
+      "question": "Should we provide a City Council Public Comment Toolkit & Meeting Guide?",
+      "context": "San Mateo City Council decisions can be influenced during regular meetings and public comment periods.",
+      "recommended": "Yes: Include meeting calendar, 2-minute public comment talking points generator, and council guide",
+      "recommendationReason": "Council members often notice in-person and Zoom public testimony much more than petitions. Equipping citizens with short, vetted speeches lowers the intimidation factor.",
+      "options": [
+        {
+          "label": "Yes: Include meeting calendar, 2-minute public comment talking points generator, and council guide",
+          "value": "full-comment-toolkit"
+        },
+        {
+          "label": "Simple text section with council meeting schedule and email addresses",
+          "value": "simple-schedule"
+        },
+        {
+          "label": "Skip meeting guides; focus purely on digital petition and online email campaigns",
+          "value": "digital-only"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "category": "Tech Stack & Architecture",
+      "question": "Which frontend framework and tech stack should we build with?",
+      "context": "We need fast load times, excellent mobile responsiveness, strong SEO, clean maintenance, and simple static deployment.",
+      "recommended": "Astro + Tailwind CSS (Blazing fast, 0-JS default, great SEO, content collections for resources/updates)",
+      "recommendationReason": "Astro ships pure static HTML with 0kb JavaScript by default, hydrating interactive islands (like the email tool or map) only where needed. Ideal for advocacy sites.",
+      "options": [
+        {
+          "label": "Astro + Tailwind CSS (Blazing fast, 0-JS default, great SEO, content collections for resources/updates)",
+          "value": "astro-tailwind"
+        },
+        {
+          "label": "Next.js (React) + Tailwind CSS (Popular, supports API routes if custom backend is needed later)",
+          "value": "nextjs-react"
+        },
+        {
+          "label": "Vite + React + Tailwind CSS (Single Page Application)",
+          "value": "vite-react"
+        },
+        {
+          "label": "Static HTML5 + Tailwind CSS (Simple vanilla setup, zero build complexity)",
+          "value": "vanilla-html"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "category": "Hosting & Deployment",
+      "question": "Where should the site be hosted and deployed?",
+      "context": "Static and Jamstack sites can be deployed with zero hosting costs, global SSL, and automated continuous deployment from Git.",
+      "recommended": "Cloudflare Pages (Free, privacy-friendly, fast edge CDN, easy custom domain setup)",
+      "recommendationReason": "Cloudflare Pages is completely free, does not track visitors, offers built-in DDoS protection, and makes custom domain + SSL setup trivial.",
+      "options": [
+        {
+          "label": "Cloudflare Pages (Free, privacy-friendly, fast edge CDN, easy custom domain setup)",
+          "value": "cloudflare-pages"
+        },
+        {
+          "label": "GitHub Pages (Free, directly in the GitHub repository)",
+          "value": "github-pages"
+        },
+        {
+          "label": "Vercel or Netlify (Free tier, seamless Git integrations)",
+          "value": "vercel-netlify"
+        },
+        {
+          "label": "Decide later / Keep build standard static HTML output that deploys anywhere",
+          "value": "standard-static-agnostic"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "category": "Visual Identity & Tone",
+      "question": "What visual style and tone should the website convey?",
+      "context": "The design sets the tone for how residents, journalists, and city officials perceive the organization.",
+      "recommended": "Authoritative & Civic (Deep navy/slate, clean typography, amber/red warning accents \u2014 like EFF or ACLU)",
+      "recommendationReason": "Balancing credible civic oversight with urgency ensures the site looks like a serious, well-researched organization that council members and local journalists take seriously.",
+      "options": [
+        {
+          "label": "Authoritative & Civic (Deep navy/slate, clean typography, amber/red warning accents \u2014 like EFF or ACLU)",
+          "value": "authoritative-civic"
+        },
+        {
+          "label": "Bold Grassroots Protest (High-contrast black & alert yellow, punchy typography, urgent movement feel)",
+          "value": "urgent-grassroots"
+        },
+        {
+          "label": "Friendly Community-First (Soft blues, greens, warm community imagery, accessible neighbor tone)",
+          "value": "friendly-community"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "category": "Assets & Branding",
+      "question": "Do you already have a logo, brand assets, or custom domain name ready?",
+      "context": "Knowing what assets already exist helps determine whether we create SVG logos, icons, and temporary branding assets from scratch.",
+      "recommended": "Create clean modern SVG branding (logo icon, wordmark, favicon) and design system from scratch in v2",
+      "recommendationReason": "Gives us an immediate, polished, high-resolution identity tailored specifically for Safety Over Surveillance that can be easily replaced later if you provide existing art.",
+      "options": [
+        {
+          "label": "Create clean modern SVG branding (logo icon, wordmark, favicon) and design system from scratch in v2",
+          "value": "brand-from-scratch"
+        },
+        {
+          "label": "I have existing logos/assets and a domain \u2014 I will supply the files/links",
+          "value": "user-supplies-assets"
+        },
+        {
+          "label": "Keep branding strictly typographic (text-only header, simple color scheme)",
+          "value": "typographic-minimal"
+        }
+      ]
+    }
+  ]
+} /* __GRILL_DATA_END__ */;
+  </script>
+
+  <!-- Interactive Logic Engine -->
+  <script>
+    (function() {
+      const data = window.GRILL_DATA || { title: "Untitled Grilling", overview: "", questions: [] };
+      const storageKey = `grill_answers_${encodeURIComponent(data.title || "default")}`;
+      let userState = { answers: {}, notes: {} };
+
+      // Load saved state
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved) {
+          userState = JSON.parse(saved);
+          if (!userState.answers) userState.answers = {};
+          if (!userState.notes) userState.notes = {};
+        }
+      } catch (e) {
+        console.warn("Could not read localStorage", e);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(userState));
+        } catch (e) {
+          console.warn("Could not save to localStorage", e);
+        }
+        updateProgress();
+      }
+
+      // DOM Elements
+      const planTitle = document.getElementById("plan-title");
+      const planOverview = document.getElementById("plan-overview");
+      const questionsContainer = document.getElementById("questions-container");
+      const categoryFilters = document.getElementById("category-filters");
+      const progressFill = document.getElementById("progress-fill");
+      const progressPct = document.getElementById("progress-pct");
+      const stickyStatus = document.getElementById("sticky-status");
+      const toast = document.getElementById("toast");
+
+      // Initialize plan info
+      planTitle.textContent = data.title || "Plan Grilling Session";
+      planOverview.textContent = data.overview || "";
+      document.title = `Grill: ${data.title || "Plan"}`;
+
+      // Extract unique categories
+      const categories = ["ALL", ...new Set(data.questions.map(q => q.category).filter(Boolean))];
+
+      // Build category filter buttons
+      categoryFilters.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = `filter-btn ${cat === "ALL" ? "active" : ""}`;
+        btn.textContent = cat === "ALL" ? "All Categories" : cat;
+        btn.dataset.category = cat;
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          filterCategory(cat);
+        });
+        categoryFilters.appendChild(btn);
+      });
+
+      function filterCategory(cat) {
+        document.querySelectorAll(".question-card").forEach(card => {
+          if (cat === "ALL" || card.dataset.category === cat) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      }
+
+      // Render Questions
+      function renderQuestions() {
+        questionsContainer.innerHTML = "";
+
+        data.questions.forEach((q, index) => {
+          const card = document.createElement("div");
+          card.className = "question-card";
+          card.id = `card-${q.id}`;
+          card.dataset.category = q.category || "General";
+          card.dataset.qid = q.id;
+
+          const currentAnswer = userState.answers[q.id];
+          const currentNotes = userState.notes[q.id] || "";
+          const isAnswered = currentAnswer !== undefined && currentAnswer !== "";
+          if (isAnswered) card.classList.add("answered");
+
+          // Header
+          let html = `
+            <div class="q-header">
+              <div class="q-title-group">
+                <span class="q-cat">${escapeHtml(q.category || "Decision #" + (index + 1))}</span>
+                <div class="q-title">${index + 1}. ${escapeHtml(q.question)}</div>
+              </div>
+              <span class="q-status-badge" id="badge-${q.id}">${isAnswered ? "✓ Answered" : "Pending"}</span>
+            </div>
+          `;
+
+          // Context
+          if (q.context) {
+            html += `<div class="q-context">${escapeHtml(q.context)}</div>`;
+          }
+
+          // Recommended Box
+          if (q.recommended) {
+            html += `
+              <div class="rec-box">
+                <div class="rec-content">
+                  <div class="rec-label">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zm3.78 5.72a.75.75 0 0 0-1.06-1.06L6.97 8.41 5.28 6.72a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.06 0l4.25-4.25z"/></svg>
+                    Recommended Choice
+                  </div>
+                  <div class="rec-text">${escapeHtml(q.recommended)}</div>
+                  ${q.recommendationReason ? `<div class="rec-reason">${escapeHtml(q.recommendationReason)}</div>` : ""}
+                </div>
+                <button type="button" class="btn-accept-rec" data-qid="${q.id}" data-rec="${escapeHtml(q.recommended)}">
+                  Accept Recommendation
+                </button>
+              </div>
+            `;
+          }
+
+          // Options
+          html += `<div class="options-group">`;
+          const options = q.options && q.options.length ? q.options : [
+            { label: q.recommended || "Approve", value: q.recommended || "Approve" },
+            { label: "Reject / Alternative", value: "Alternative" }
+          ];
+
+          let isCustomMatch = true;
+
+          options.forEach(opt => {
+            const optVal = typeof opt === "string" ? opt : opt.value;
+            const optLabel = typeof opt === "string" ? opt : opt.label;
+            const isSelected = currentAnswer === optVal;
+            if (isSelected) isCustomMatch = false;
+
+            html += `
+              <label class="option-label ${isSelected ? "selected" : ""}">
+                <input type="radio" name="radio-${q.id}" class="option-radio" value="${escapeHtml(optVal)}" ${isSelected ? "checked" : ""}>
+                <div class="option-desc">
+                  <span>${escapeHtml(optLabel)}</span>
+                </div>
+              </label>
+            `;
+          });
+
+          // Custom option
+          const isCustomSelected = isAnswered && isCustomMatch;
+          html += `
+            <label class="option-label ${isCustomSelected ? "selected" : ""}">
+              <input type="radio" name="radio-${q.id}" class="option-radio option-custom-radio" value="__CUSTOM__" ${isCustomSelected ? "checked" : ""}>
+              <div class="option-desc">
+                <span>Other / Custom decision...</span>
+              </div>
+            </label>
+            <div class="custom-input-box ${isCustomSelected ? "visible" : ""}" id="custom-box-${q.id}">
+              <input type="text" class="custom-input" id="custom-input-${q.id}" placeholder="Type your custom decision here..." value="${isCustomSelected ? escapeHtml(currentAnswer) : ""}">
+            </div>
+          `;
+
+          html += `</div>`; // end options-group
+
+          // Notes / Caveats accordion
+          html += `
+            <div class="notes-toggle" data-qid="${q.id}">
+              <span>💬 Add notes or constraints</span>
+              <span class="notes-indicator">${currentNotes ? "(has notes)" : ""}</span>
+            </div>
+            <div class="notes-container ${currentNotes ? "open" : ""}" id="notes-container-${q.id}">
+              <textarea class="notes-textarea" id="notes-${q.id}" placeholder="Specify any additional context, conditions, or trade-offs...">${escapeHtml(currentNotes)}</textarea>
+            </div>
+          `;
+
+          card.innerHTML = html;
+          questionsContainer.appendChild(card);
+        });
+
+        attachCardEvents();
+        updateProgress();
+      }
+
+      function attachCardEvents() {
+        // Accept recommendation click
+        document.querySelectorAll(".btn-accept-rec").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const qid = btn.dataset.qid;
+            const recVal = btn.dataset.rec;
+            setAnswer(qid, recVal);
+          });
+        });
+
+        // Radio change
+        document.querySelectorAll(".option-radio").forEach(radio => {
+          radio.addEventListener("change", (e) => {
+            const card = e.target.closest(".question-card");
+            const qid = card.dataset.qid;
+            const customBox = document.getElementById(`custom-box-${qid}`);
+            const customInput = document.getElementById(`custom-input-${qid}`);
+
+            // update card highlight
+            card.querySelectorAll(".option-label").forEach(l => l.classList.remove("selected"));
+            e.target.closest(".option-label").classList.add("selected");
+
+            if (e.target.value === "__CUSTOM__") {
+              customBox.classList.add("visible");
+              customInput.focus();
+              const val = customInput.value.trim();
+              userState.answers[qid] = val || "";
+            } else {
+              customBox.classList.remove("visible");
+              userState.answers[qid] = e.target.value;
+            }
+            saveState();
+          });
+        });
+
+        // Custom text input
+        document.querySelectorAll(".custom-input").forEach(input => {
+          input.addEventListener("input", (e) => {
+            const card = e.target.closest(".question-card");
+            const qid = card.dataset.qid;
+            userState.answers[qid] = e.target.value.trim();
+            saveState();
+          });
+        });
+
+        // Notes toggle & input
+        document.querySelectorAll(".notes-toggle").forEach(toggle => {
+          toggle.addEventListener("click", () => {
+            const qid = toggle.dataset.qid;
+            const container = document.getElementById(`notes-container-${qid}`);
+            container.classList.toggle("open");
+          });
+        });
+
+        document.querySelectorAll(".notes-textarea").forEach(textarea => {
+          textarea.addEventListener("input", (e) => {
+            const qid = e.target.id.replace("notes-", "");
+            userState.notes[qid] = e.target.value;
+            const indicator = document.querySelector(`.notes-toggle[data-qid="${qid}"] .notes-indicator`);
+            if (indicator) {
+              indicator.textContent = e.target.value.trim() ? "(has notes)" : "";
+            }
+            saveState();
+          });
+        });
+      }
+
+      function setAnswer(qid, value) {
+        userState.answers[qid] = value;
+        const card = document.getElementById(`card-${qid}`);
+        if (!card) return;
+
+        // unselect all labels
+        card.querySelectorAll(".option-label").forEach(l => l.classList.remove("selected"));
+        const customBox = document.getElementById(`custom-box-${qid}`);
+        customBox.classList.remove("visible");
+
+        let matched = false;
+        card.querySelectorAll(".option-radio").forEach(r => {
+          if (r.value === value) {
+            r.checked = true;
+            r.closest(".option-label").classList.add("selected");
+            matched = true;
+          } else {
+            r.checked = false;
+          }
+        });
+
+        if (!matched) {
+          // select custom
+          const customRadio = card.querySelector(".option-custom-radio");
+          if (customRadio) {
+            customRadio.checked = true;
+            customRadio.closest(".option-label").classList.add("selected");
+            customBox.classList.add("visible");
+            const customInput = document.getElementById(`custom-input-${qid}`);
+            if (customInput) customInput.value = value;
+          }
+        }
+
+        saveState();
+      }
+
+      function updateProgress() {
+        const total = data.questions.length;
+        let answered = 0;
+
+        data.questions.forEach(q => {
+          const ans = userState.answers[q.id];
+          const hasAns = ans !== undefined && ans !== "";
+          const card = document.getElementById(`card-${q.id}`);
+          const badge = document.getElementById(`badge-${q.id}`);
+
+          if (hasAns) {
+            answered++;
+            if (card) card.classList.add("answered");
+            if (badge) {
+              badge.textContent = "✓ Answered";
+            }
+          } else {
+            if (card) card.classList.remove("answered");
+            if (badge) {
+              badge.textContent = "Pending";
+            }
+          }
+        });
+
+        const pct = total === 0 ? 0 : Math.round((answered / total) * 100);
+        progressFill.style.width = `${pct}%`;
+        progressPct.textContent = `${pct}% (${answered} / ${total})`;
+        stickyStatus.textContent = `${answered} / ${total} Answered`;
+      }
+
+      // "Accept All Recommendations"
+      document.getElementById("btn-accept-all").addEventListener("click", () => {
+        if (!confirm("Accept all recommended choices for every pending question?")) return;
+        data.questions.forEach(q => {
+          if (q.recommended && (!userState.answers[q.id] || userState.answers[q.id] === "")) {
+            setAnswer(q.id, q.recommended);
+          }
+        });
+        showToast("✓ All recommendations accepted!");
+      });
+
+      // "Reset All"
+      document.getElementById("btn-reset-all").addEventListener("click", () => {
+        if (!confirm("Are you sure you want to clear all your answers?")) return;
+        userState = { answers: {}, notes: {} };
+        localStorage.removeItem(storageKey);
+        renderQuestions();
+        showToast("↺ All answers reset.");
+      });
+
+      // Format responses as Markdown for Pi
+      function generateMarkdown() {
+        const total = data.questions.length;
+        let answered = 0;
+        data.questions.forEach(q => {
+          if (userState.answers[q.id]) answered++;
+        });
+
+        let md = `# Grilling Session Responses: ${data.title || "Plan"}\n\n`;
+        md += `> **Status**: ${answered} / ${total} decisions resolved\n`;
+        md += `> **Generated**: ${new Date().toLocaleString()}\n\n`;
+        md += `---\n\n`;
+
+        data.questions.forEach((q, i) => {
+          const ans = userState.answers[q.id] || "_No answer provided_";
+          const notes = (userState.notes[q.id] || "").trim();
+          const isRecAccepted = q.recommended && ans.trim().toLowerCase() === q.recommended.trim().toLowerCase();
+
+          md += `### ${i + 1}. [${q.category || "General"}] ${q.question}\n\n`;
+          md += `- **Decision**: **${ans}**\n`;
+          if (q.recommended) {
+            md += `- **Recommendation**: ${q.recommended} (${isRecAccepted ? "✅ Accepted" : "⚠️ Custom / Diverged"})\n`;
+          }
+          if (notes) {
+            md += `- **Notes & Constraints**: ${notes}\n`;
+          }
+          md += `\n`;
+        });
+
+        md += `---\n\n`;
+        md += `Please proceed with enacting the plan according to these decisions.`;
+        return md;
+      }
+
+      // Copy Markdown to Clipboard
+      async function copyMarkdown() {
+        const md = generateMarkdown();
+        try {
+          await navigator.clipboard.writeText(md);
+          showToast("✓ Copied responses to clipboard! Paste into Pi.");
+        } catch (err) {
+          // Fallback
+          const ta = document.createElement("textarea");
+          ta.value = md;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("✓ Copied responses to clipboard! Paste into Pi.");
+        }
+      }
+
+      document.getElementById("btn-copy-md").addEventListener("click", copyMarkdown);
+
+      // Toast notification helper
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+
+      // Preview Modal
+      const modalOverlay = document.getElementById("modal-overlay");
+      const modalContent = document.getElementById("modal-content");
+      document.getElementById("btn-preview-md").addEventListener("click", () => {
+        modalContent.textContent = generateMarkdown();
+        modalOverlay.classList.add("open");
+      });
+      document.getElementById("modal-close").addEventListener("click", () => {
+        modalOverlay.classList.remove("open");
+      });
+      modalOverlay.addEventListener("click", (e) => {
+        if (e.target === modalOverlay) modalOverlay.classList.remove("open");
+      });
+      document.getElementById("modal-btn-copy").addEventListener("click", () => {
+        copyMarkdown();
+        modalOverlay.classList.remove("open");
+      });
+      document.getElementById("modal-btn-download").addEventListener("click", () => {
+        const blob = new Blob([generateMarkdown()], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `grilling-responses-${(data.title || "plan").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.md`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Theme toggle (Dark / Light)
+      const themeToggle = document.getElementById("theme-toggle");
+      themeToggle.addEventListener("click", () => {
+        if (document.body.classList.contains("theme-dark")) {
+          document.body.classList.replace("theme-dark", "theme-light");
+        } else {
+          document.body.classList.replace("theme-light", "theme-dark");
+        }
+      });
+
+      // Utility
+      function escapeHtml(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      // Initial render
+      renderQuestions();
+    })();
+  </script>
+</body>
+</html>
