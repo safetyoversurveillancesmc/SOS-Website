@@ -2,11 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SourceList from "../components/SourceList.astro";
 import { FACTS, PETITION_LINK, isPlaceholder } from "../config/site.ts";
+import { formatDateShort } from "../lib/format.ts";
 
 const { cityReported, deflock } = FACTS;
-const sourceDate = cityReported.source
-  .replace(/^as reported to[^0-9]*/, "")
-  .replace(/,?\s*$/, "");
 ---
 
 <BaseLayout
@@ -46,7 +44,7 @@ const sourceDate = cityReported.source
           of {cityReported.total} installed cameras, plus {cityReported.videoManagers} video-management
           cameras and {cityReported.mobile}.
         </p>
-        <p class="text-sm font-mono text-signal-text">as reported {new Date(sourceDate).toLocaleDateString("en-US")}</p>
+        <p class="text-sm font-mono text-signal-text">as reported {formatDateShort(cityReported.reportDate)}</p>
       </div>
 
       <div class="rounded-2xl border-2 bg-card p-5" style="border-color: var(--c-border);">

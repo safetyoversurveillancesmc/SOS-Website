@@ -52,6 +52,15 @@ export const PETITION_LINK =
  */
 export const CONTACT_EMAIL = /* TODO(ORG): real group e-mail */ "organizers@sos-som.ca";
 
+/**
+ * Explicit gate for CONTACT_EMAIL. Unlike COALITION_LINK, a contact e-mail can look
+ * fully valid ("organizers@sos-som.ca") yet still be an unfilled placeholder, so a
+ * string regex cannot detect it — intent must be flagged. While true, the footer shows
+ * "Contact us [in progress]" instead of emitting a live (potentially fabricated) mailto.
+ * Flip to `false` only once a confirmed, real address is set above.
+ */
+export const CONTACT_EMAIL_TBD = true;
+
 // ---------------------------------------------------------------------------
 // CITY COUNCIL — the "Email the Council" tool recipients
 // ---------------------------------------------------------------------------
@@ -178,6 +187,8 @@ export const FACTS = {
     fixedFlock: 54,
     videoManagers: 12,
     mobile: "mobile Axon Fleet readers in patrol cars",
+    /** Explicit report date (YYYY-MM-DD) — used for the "as reported" dateline. */
+    reportDate: "2026-10-05",
     source: "SMPD figure reported to the San Mateo City Council, Oct 5, 2026",
     sourceUrl: "https://www.cityofsanmateo.org/55/City-Council",
   },

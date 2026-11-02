@@ -10,6 +10,7 @@ import {
   type CouncilMailtoConfig,
 } from "../src/lib/mailto.ts";
 import { icalForEvent, type CalendarEvent } from "../src/lib/calendar.ts";
+import { toCalendarEvent, type EventData } from "../src/lib/events.ts";
 import {
   COUNCIL_EMAILS,
   COUNCIL_CC,
@@ -101,6 +102,37 @@ describe("AddToCalendar behavior (Seam 2: .ics link)", () => {
     expect(qs.get("action")).toBe("TEMPLATE");
     expect(qs.get("text")).toBe(EVENT_FIXTURE.summary);
     expect(qs.get("dates")).toMatch(/^\d{8}T\d{6}Z\/\d{8}T\d{6}Z$/);
+  });
+});
+
+describe("next-meeting callout data (regression: full EventData keeps its end time)", () => {
+  // The signature callout must be fed a FULL EventData. A narrowed projection that
+  // drops `end` previously forced icalForEvent to default to +1h, truncating a
+  // 2h10m meeting to 1h. This locks the end-time mapping at the seam.
+  const ev: EventData = {
+    id: "sm-council-2026-11-10",
+    title: "San Mateo City Council — Regular Meeting",
+    datetime: "2026-11-10T17:40:00-08:00",
+    end: "2026-11-10T20:00:00-08:00",
+    location: "City Hall, 50 B Street, San Mateo, CA 94401",
+    zoom: undefined,
+    agenda: "Regular meeting. Public comment welcome.",
+    link: "https://www.cityofsanmateo.org/55/City-Council",
+  };
+
+  it("the .ics renders the configured end time (DTEND 20:00, not a +1h default)", () => {
+    const { icsHref } = icalForEvent(toCalendarEvent(ev), STAMP);
+    const ics = decodeURIComponent(icsHref.slice("data:text/calendar;charset=utf-8,".length));
+    // Nov 10, 2026 is after DST ends → PST (-08:00). Wall 17:40→20:00.
+    expect(ics).toContain("DTSTART;TZID=America/Los_Angeles:20261110T174000");
+    expect(ics).toContain("DTEND;TZID=America/Los_Angeles:20261110T200000");
+  });
+
+  it("the Google Calendar link carries the real end date, not a +1h default", () => {
+    const { googleHref } = icalForEvent(toCalendarEvent(ev), STAMP);
+    const dates = new URL(googleHref).searchParams.get("dates") ?? "";
+    // 17:40 wall PST (-08:00) = 01:40Z next day; 20:00 wall = 04:00Z. A +1h default would be 05:00Z.
+    expect(dates).toBe("20261111T014000Z/20261111T040000Z");
   });
 });
 

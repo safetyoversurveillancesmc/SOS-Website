@@ -1,5 +1,4 @@
 import type { CalendarEvent } from "./calendar.ts";
-import type { Meeting } from "./meetings.ts";
 
 /**
  * Bridge types between the org-editable events content and the pure lib seams
@@ -33,16 +32,5 @@ export function toCalendarEvent(e: EventData): CalendarEvent {
     location: e.location ?? e.zoom ?? undefined,
     url: e.link ?? undefined,
     description: [e.agenda, e.zoom ? `Zoom: ${e.zoom}` : null].filter(Boolean).join("\n"),
-  };
-}
-
-/** Map an event to a meetings seam. */
-export function toMeeting(e: EventData): Meeting {
-  return {
-    id: e.id,
-    title: e.title,
-    datetime: e.datetime,
-    location: e.location ?? e.zoom ?? undefined,
-    url: e.link ?? undefined,
   };
 }

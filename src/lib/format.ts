@@ -22,3 +22,15 @@ export function relativeDays(iso: string, now: Date = new Date()): string {
   if (days === 1) return "tomorrow";
   return `in ${days} days`;
 }
+
+/** Format a 'YYYY-MM-DD' date as "Month Day, Year" in the US-Pacific locale. */
+export function formatDateShort(dateStr: string): string {
+  // Pin noon Pacific so the rendered day never shifts when viewed in another timezone.
+  const d = new Date(`${dateStr}T12:00:00-07:00`);
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  }).format(d);
+}

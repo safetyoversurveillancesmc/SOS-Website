@@ -12,9 +12,8 @@ import { formatDate } from "../lib/format.ts";
 import { COALITION_LINK, PETITION_LINK, isPlaceholder } from "../config/site.ts";
 
 const events = await loadEvents();
-const nextEvent = nextMeeting(
-  events.map((e) => ({ id: e.id, title: e.title, datetime: e.datetime, location: e.location, url: e.link })),
-);
+// Full EventData — keeps the real end/zoom so the .ics + Google link carry the true end time.
+const nextEvent = nextMeeting(events);
 ---
 
 <BaseLayout

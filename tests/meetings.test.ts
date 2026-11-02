@@ -1,10 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { nextMeeting, sortMeetings, type Meeting } from "../src/lib/meetings.ts";
+import { nextMeeting, sortMeetings } from "../src/lib/meetings.ts";
+import type { EventData } from "../src/lib/events.ts";
 
 const NOW = new Date("2026-11-01T00:00:00-08:00");
 
-function m(id: string, iso: string, extra: Partial<Meeting> = {}): Meeting {
-  return { id, title: `Meeting ${id}`, datetime: iso, ...extra };
+function m(id: string, iso: string, extra: Partial<EventData> = {}): EventData {
+  return { id, title: `Meeting ${id}`, datetime: iso, agenda: "Regular meeting.", ...extra };
 }
 
 describe("sortMeetings", () => {

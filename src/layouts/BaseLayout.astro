@@ -12,7 +12,6 @@ import { nextMeeting } from "../lib/meetings.ts";
 import {
   SITE_URL,
   GROUP_NAME_FULL,
-  CONTACT_EMAIL,
   COALITION_LINK,
   PETITION_LINK,
 } from "../config/site.ts";
@@ -28,9 +27,9 @@ const url = canonical ? `${SITE_URL}${canonical}` : Astro.url.origin;
 const og = `${SITE_URL}/og-cover.svg`;
 
 const events = await loadEvents();
-const nextEvent = nextMeeting(
-  events.map((e) => ({ id: e.id, title: e.title, datetime: e.datetime, location: e.location, url: e.link })),
-);
+// Pass the FULL EventData (not a narrowed projection) so the always-visible callout gets
+// its real end/zoom/link — a degraded mapping previously forced a wrong default end time.
+const nextEvent = nextMeeting(events);
 ---
 
 <!doctype html>
