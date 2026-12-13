@@ -21,8 +21,8 @@
 title: sos-smc.org
 email: safetyoversurveillancesmc@gmail.com
 description: "Homepage for Safety Over Surveillance San Mateo County"
-baseurl: "safetyoversurveillancesmc.github.io" # the subpath of your site, e.g. /blog
-url: "https://safetyoversurveillancesmc.github.io" # the base hostname & protocol for your site, e.g. http://example.com
+baseurl: "" # the subpath of your site, e.g. /blog
+url: # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username:
 github_username:  safetyoversurveillancesmc 
 
